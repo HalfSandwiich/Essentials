@@ -1,10 +1,10 @@
 //Maya ASCII 2027 scene
 //Name: Mushroom2.ma
-//Last modified: Mon, Dec 07, 2026 04:22:15 PM
+//Last modified: Mon, Dec 07, 2026 04:23:38 PM
 //Codeset: UTF-8
 requires maya "2027";
-requires -nodeType "aiOptions" -nodeType "aiAOVDriver" -nodeType "aiAOVFilter" -nodeType "aiSkyDomeLight"
-		 -nodeType "aiImagerDenoiserOidn" -nodeType "aiStandardSurface" "mtoa" "5.6.2";
+requires -nodeType "aiOptions" -nodeType "aiAOVDriver" -nodeType "aiAOVFilter" -nodeType "aiImagerDenoiserOidn"
+		 -nodeType "aiStandardSurface" "mtoa" "5.6.2";
 requires -nodeType "UsdDefaultSettings" -dataType "pxrUsdStageData" "mayaUsdPlugin" "0.37.0";
 currentUnit -l centimeter -a degree -t film;
 fileInfo "application" "maya";
@@ -12,17 +12,17 @@ fileInfo "product" "Maya 2027";
 fileInfo "version" "2027";
 fileInfo "cutIdentifier" "202606171832-bee0ff2c7e";
 fileInfo "osv" "Mac OS X 20.5.1";
-fileInfo "UUID" "3D534AF3-E840-C728-98EF-148984D966D6";
+fileInfo "UUID" "F23311EE-324B-171E-45A5-C5B1CAFE8966";
 createNode transform -s -n "persp";
 	rename -uid "EC14DE4F-1447-E67B-9B80-7A952BC2F37C";
 	setAttr ".v" no;
-	setAttr ".t" -type "double3" 1.3277693864545148 -3.1348567391268989 -3.0516982282406615 ;
-	setAttr ".r" -type "double3" 409.08652083174439 1596.1999999987986 0 ;
+	setAttr ".t" -type "double3" -6.7730182011481999 4.2175221886845113 -5.4684750925417456 ;
+	setAttr ".r" -type "double3" 341.28652083107278 1668.1999999998163 0 ;
 createNode camera -s -n "perspShape" -p "persp";
 	rename -uid "671F09FB-1349-DDAB-3983-93AD9484E68A";
 	setAttr -k off ".v" no;
 	setAttr ".fl" 34.999999999999993;
-	setAttr ".coi" 5.7761971386272535;
+	setAttr ".coi" 9.3110243543705717;
 	setAttr ".imn" -type "string" "persp";
 	setAttr ".den" -type "string" "persp_depth";
 	setAttr ".man" -type "string" "persp_mask";
@@ -10604,11 +10604,6 @@ createNode mesh -n "polySurfaceShape1" -p "Mushroom2";
 	setAttr ".cvd" -type "dataPolyComponent" Index_Data Vertex 0 ;
 	setAttr ".pd[0]" -type "dataPolyComponent" Index_Data UV 0 ;
 	setAttr ".hfd" -type "dataPolyComponent" Index_Data Face 0 ;
-createNode transform -n "aiSkyDomeLight1";
-	rename -uid "082FF0D1-EA47-7CB9-270C-D1B4A59B9C21";
-createNode aiSkyDomeLight -n "aiSkyDomeLightShape1" -p "aiSkyDomeLight1";
-	rename -uid "35116324-B54A-1BA0-DCE0-B884BF8C3E0D";
-	setAttr -k off ".v";
 createNode lightLinker -s -n "lightLinker1";
 	rename -uid "41D7A0C9-AB4E-34DB-28D8-83877EB25CD5";
 	setAttr -s 5 ".lnk";
@@ -18985,7 +18980,6 @@ select -ne :postProcessList1;
 select -ne :defaultRenderUtilityList1;
 	setAttr -s 3 ".u";
 select -ne :defaultRenderingList1;
-select -ne :lightList1;
 select -ne :defaultTextureList1;
 	setAttr -s 3 ".tx";
 select -ne :standardSurface1;
@@ -19004,7 +18998,6 @@ select -ne :defaultRenderGlobals;
 	setAttr ".dss" -type "string" "openPBR_shader1";
 select -ne :defaultResolution;
 	setAttr ".pa" 1;
-select -ne :defaultLightSet;
 select -ne :defaultColorMgtGlobals;
 	setAttr ".cfe" yes;
 	setAttr ".cfp" -type "string" "<MAYA_RESOURCES>/OCIO-configs/Maya2022-default/config.ocio";
@@ -19066,8 +19059,6 @@ connectAttr "groupId2.msg" "aiStandardSurface3SG.gn" -na;
 connectAttr "aiStandardSurface3SG.msg" "materialInfo3.sg";
 connectAttr "MushroomBaseTexture.msg" "materialInfo3.m";
 connectAttr "MushroomBaseTexture.msg" "materialInfo3.t" -na;
-connectAttr "aiSkyDomeLightShape1.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[0].dn"
-		;
 connectAttr "aiStandardSurface2SG.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[1].dn"
 		;
 connectAttr "MushroomBaseTexture.msg" "hyperShadePrimaryNodeEditorSavedTabsInfo.tgi[0].ni[2].dn"
@@ -19131,9 +19122,7 @@ connectAttr "place2dTexture1.msg" ":defaultRenderUtilityList1.u" -na;
 connectAttr "place2dTexture2.msg" ":defaultRenderUtilityList1.u" -na;
 connectAttr "place2dTexture3.msg" ":defaultRenderUtilityList1.u" -na;
 connectAttr "defaultRenderLayer.msg" ":defaultRenderingList1.r" -na;
-connectAttr "aiSkyDomeLightShape1.ltd" ":lightList1.l" -na;
 connectAttr "ramp1.msg" ":defaultTextureList1.tx" -na;
 connectAttr "ramp2.msg" ":defaultTextureList1.tx" -na;
 connectAttr "ramp3.msg" ":defaultTextureList1.tx" -na;
-connectAttr "aiSkyDomeLight1.iog" ":defaultLightSet.dsm" -na;
 // End of Mushroom2.ma
